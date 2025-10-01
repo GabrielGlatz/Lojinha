@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 1000px;
+            background-color: white;
+        }
+        header {
+            background-color: aliceblue;
+            color: white;
+            font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            text-align: center;
+        }
+        nav {
+            background-color: aliceblue;
+            text-align: center;
+            padding: 20px;
+        }
+        nav a{
+            text-decoration: none;
+            cursor: grab;
+            padding: 10px 20px;
+            color: black;
+        }
+        h1 {
+            text-align: center;
+            color: black;
+        }
+        nav a:hover {
+            background-color: grey;
+            color:black;
+            border-radius: 5px;
+        }
+        #div1 {
+            display: flex;
+            justify-content: center;
+        }
+        .div {
+            margin-left: 30px;
+            margin-right: 30px;
+            width: 300px;
+            height: 400px;
+            transition: transform 0.4s;
+            background-color: rgb(243, 242, 242);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 3px 3px 3px 0px rgba(0, 0, 255, 0.2);
+            text-align: center;
+        }
+        .imagem {
+            width: 250px;
+            height: 300px;
+
+        }   
+        .botao{
+            background-color: rgb(64, 214, 64);
+        } 
+        .div:hover {
+            transform: scale(1.17);
+        }
+        footer {
+            background-color: brown;
+            text-align: center;
+            position: sticky;
+            bottom: 0;
+        }
+       #h {
+        color: red
+       }
+       #logo {
+            height: 100px;
+            width: 200px;
+       }
+       .separador {
+        border: 1px solid black;
+       }
+       #carrinhoIcon {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background-color: lightgray;
+        padding: 10px 15px;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 20px;
+        z-index: 1000;
+    }
+
+    #contadorCarrinho {
+        background-color: red;
+        color: white;
+        border-radius: 50%;
+        padding: 2px 8px;
+        margin-left: 5px;
+    }
+    </style>
+</head>
+<body>
+    <div id="carrinhoIcon" onclick="irParaCarrinho()">
+        🛒 <span id="contadorCarrinho">0</span>
+    </div>
+    <header>
+        <img id="logo" src="crie_uma_logo_em_PNG_com_o_desenho_de_uma_capivara_com_uma_loja__escreito_bem_bonito_capivenda_com_fundo_branco-removebg-preview.png" alt="">
+    </header>
+    <nav>
+        <a href="#inicio"> Início</a>
+        <a href="#produtos"> Produtos</a>
+        <a href="#contatos"> Contatos</a>
+    </nav>
+    <div class="separador"></div>
+    <h1>Produtos em destaque</h1>
+    <div id="div1">
+        <div class="div">
+            <img class="imagem" src="download__1_-removebg-preview.png">
+            <h3>Capivara aventureira com mochila</h3>
+            <p>R$59,90</p>
+        </div>
+        <div class="div">
+            <img class="imagem" src="download-removebg-preview.png">
+            <h3>Capivara Moranguinho</h3>
+            <p>R$70,00</p>
+        </div>
+        <div class="div">
+            <img class="imagem" src="download__2_-removebg-preview.png">
+            <h3>Capissauro</h3>
+            <p>R$85,00</p>
+            <h3 id="h">EDIÇÃO LIMITADA</h3>
+        </div>
+    </div>
+    <script>
+        let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+    
+        document.querySelectorAll('.div').forEach((elemento) => {
+            elemento.addEventListener('click', () => {
+                const nome = elemento.querySelector('h3').textContent;
+                const preco = elemento.querySelector('p').textContent;
+    
+                // Verifica se o produto já está no carrinho
+                const index = carrinho.findIndex(item => item.nome === nome);
+                if (index !== -1) {
+                    carrinho[index].quantidade += 1;
+                } else {
+                    carrinho.push({ nome, preco, quantidade: 1 });
+                }
+    
+                // Atualiza contador
+                const totalItens = carrinho.reduce((soma, item) => soma + item.quantidade, 0);
+                document.getElementById('contadorCarrinho').textContent = totalItens;
+    
+                localStorage.setItem('carrinho', JSON.stringify(carrinho));
+            });
+        });
+    
+        // Atualiza o contador na primeira carga
+        const totalItens = carrinho.reduce((soma, item) => soma + item.quantidade, 0);
+        document.getElementById('contadorCarrinho').textContent = totalItens;
+    
+        function irParaCarrinho() {
+            window.location.href = 'carrinho.html';
+        }
+    </script>
+</body>
+</html>
